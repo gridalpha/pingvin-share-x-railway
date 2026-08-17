@@ -14,7 +14,9 @@ export XDG_CONFIG_HOME=/tmp/caddy XDG_DATA_HOME=/tmp/caddy
 
 # Default branding lives in the image, the volume shadows it on first boot.
 mkdir -p "$DATA_DIRECTORY/images"
-cp -rn /tmp/img/. "$DATA_DIRECTORY/images/" 2>/dev/null || true
+cp -rn /tmp/img/* "$DATA_DIRECTORY/images/" 2>&1 || true
+echo "boot: branding on volume: $(ls -A "$DATA_DIRECTORY/images" | tr '\n' ' ')"
+echo "boot: public/img -> $(readlink /opt/app/frontend/public/img)"
 
 # Railway terminates TLS at its edge, routes by domain -> target port, and has no
 # path-based routing, so the bundled Caddy is what serves /api from the backend and
